@@ -201,6 +201,14 @@
   }
 }
 
+.sidebar .author__desktop.author__affiliation {
+  white-space: normal;
+
+  @media screen and (min-width: 1024px) {
+    display: flex;
+  }
+}
+
 .author__pronouns {
   margin: 0;
 
