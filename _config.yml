@@ -29,7 +29,8 @@ author:
   pronouns: # example: "she/her"  
   bio: "Doctoral researcher in AI for software engineering"
   location: "Munich, Germany"
-  employer: "Technical University of Munich and Siemens AG"
+  university: "TUM"
+  employer: "Siemens AG"
   uri: # URL
   email: "ezgi.sarikayak@tum.de"
 
