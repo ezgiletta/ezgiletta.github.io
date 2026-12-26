@@ -4,7 +4,7 @@ if (customElements.get('avo-sprout')) return;
 
 const ART = `
 <style>
-:host{display:block;position:relative;height:calc(var(--avo-size,90px)*1.6 + 3.5rem);pointer-events:none;overflow-x:clip}
+:host{display:block;position:relative;height:calc(var(--avo-size,90px)*1.6 + 3.5rem);pointer-events:none;overflow-x:clip;color-scheme:only light}
 :host(:focus-visible){outline:2px solid currentColor;outline-offset:2px}
 svg{position:absolute;left:0;bottom:0;width:var(--avo-size,90px);height:calc(var(--avo-size,90px)*1.6);overflow:visible;display:block}
 .speech{position:absolute;box-sizing:border-box;width:max-content;max-width:min(13rem,calc((100% - var(--avo-size,90px) - 1rem)/2));padding:.4rem .65rem;border:1px solid #a6c5cc;border-radius:.75rem;background:#fff;color:#233c42;font:500 13px/1.3 sans-serif;text-align:center;overflow-wrap:anywhere;z-index:1}
