@@ -29,7 +29,7 @@ svg{position:absolute;left:0;bottom:0;width:var(--avo-size,90px);height:calc(var
 </g></svg>
 <svg class="pet" viewBox="0 0 160 256" aria-hidden="true">
 <defs>
- <radialGradient id="nut" cx=".64" cy=".3" r=".8"><stop stop-color="#e9a470"/><stop offset=".38" stop-color="#c97745"/><stop offset=".72" stop-color="#a04f2b"/><stop offset="1" stop-color="#6b2d1a"/></radialGradient>
+ <radialGradient id="nut" cx=".64" cy=".3" r=".8"><stop stop-color="#f0c699"/><stop offset=".38" stop-color="#dca46e"/><stop offset=".72" stop-color="#bd834f"/><stop offset="1" stop-color="#8c5a35"/></radialGradient>
  <linearGradient id="coty" x2="1" y2=".3"><stop stop-color="#b9b854"/><stop offset=".45" stop-color="#f0ec9f"/><stop offset="1" stop-color="#cfca68"/></linearGradient>
  <linearGradient id="skin" x2=".7" y2="1"><stop stop-color="#e3b27a"/><stop offset="1" stop-color="#b57a47"/></linearGradient>
  <linearGradient id="la" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#4f9130"/><stop offset="1" stop-color="#a3d24e"/></linearGradient>
@@ -50,10 +50,10 @@ svg{position:absolute;left:0;bottom:0;width:var(--avo-size,90px);height:calc(var
   <g class="shoot"></g>
   <path d="M-43-48q-13-3-12 8q2 6 11 2M42-48q13-3 12 8q-2 6-11 2" fill="#d89a6b" stroke="#8d5c3c" stroke-width="1.5" stroke-linecap="round"/>
   <g class="seed">
-   <path d="M-3-101C-33-97-51-64-51-39C-51-12-29 0-1 0C28 0 50-13 50-39C50-65 31-97 5-102Q1-97-3-101Z" fill="url(#nut)" stroke="#592413" stroke-width="1.8" stroke-linejoin="round"/>
+   <path d="M-3-101C-33-97-51-64-51-39C-51-12-29 0-1 0C28 0 50-13 50-39C50-65 31-97 5-102Q1-97-3-101Z" fill="url(#nut)" stroke="#70482d" stroke-width="1.8" stroke-linejoin="round"/>
    <g clip-path="url(#shell)">
-    <path d="M-60-60C-46-20-18-7 12-9C32-10 46-22 54-40V10H-60Z" fill="#5a2114" opacity=".34"/>
-    <path d="M-60-40C-44-12-16-1 14-3C32-4 46-12 54-26V10H-60Z" fill="#45170f" opacity=".32"/>
+    <path d="M-60-60C-46-20-18-7 12-9C32-10 46-22 54-40V10H-60Z" fill="#70482d" opacity=".22"/>
+    <path d="M-60-40C-44-12-16-1 14-3C32-4 46-12 54-26V10H-60Z" fill="#70482d" opacity=".18"/>
     <path d="M20-96C40-84 50-60 47-40" fill="none" stroke="#ffd9a8" stroke-width="5" opacity=".28" stroke-linecap="round"/>
     <g fill="none" stroke="#f3b581" stroke-linecap="round" opacity=".42"><path d="M12-88q8 5 13 13M30-26q8-5 12-13M2-16q8 3 17 1M39-60q3 8 2 15"/></g>
     <g fill="none" stroke="#6e2d18" stroke-linecap="round" opacity=".42"><path d="M6-80q7 7 9 15M24-14q7-3 12-8M-34-22q6 8 14 12M-41-34q2 6 5 10M8-23q5 1 9 0M36-72q4 6 6 13"/></g>
@@ -62,10 +62,7 @@ svg{position:absolute;left:0;bottom:0;width:var(--avo-size,90px);height:calc(var
    <path d="M-1-101C-16-84-23-60-18-15C-11-34-13-46-10-60C-7-76 0-88 6-101Z" fill="#4a190f"/>
    <path d="M0-103C-13-84-19-62-17-31C-10-52-10-60-6-72C-3-83 3-92 6-101Q4-107 0-103Z" fill="url(#coty)"/>
    <path d="M1-99C-9-83-14-66-15-49" stroke="#fffbd0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
-   <path d="M-52-28C-46-31-45-37-40-38C-36-39-38-45-33-46C-28-46-30-54-25-56C-21-58-24-67-19-71C-17-76-14-84-9-93C-33-86-50-62-52-28Z" fill="#451a0f" opacity=".32" transform="translate(2.5 3)"/>
-   <path class="flap" d="M-54-28C-47-31-46-37-41-38C-37-39-39-45-34-46C-29-46-31-54-26-56C-22-58-25-67-20-71C-17-76-14-84-8-95C-33-87-49-62-54-28Z" fill="url(#skin)" stroke="#8a5229" stroke-width="1"/>
-   <path d="M-46-42Q-38-68-20-82M-40-46Q-34-60-27-68" fill="none" stroke="#f4d3a1" stroke-width="1.1" stroke-linecap="round" opacity=".75"/>
-   <path d="M43-73C39-67 44-64 42-60C45-57 43-53 47-50C48-47 47-44 51-41C55-52 50-64 43-73Z" fill="url(#skin)" stroke="#8a5229" stroke-width="1"/>
+   <path d="M-46-38C-45-61-32-82-14-91C-26-80-34-58-37-43C-40-40-43-39-46-38Z" fill="url(#skin)" opacity=".7"/>
    <path d="M24-86Q35-79 38-68" stroke="#fff1d8" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".5"/>
    <g class="face">
     <ellipse cx="-3" cy="-33" rx="9" ry="5.5" fill="url(#blush)"/><ellipse cx="36" cy="-36" rx="8" ry="5.5" fill="url(#blush)"/>
