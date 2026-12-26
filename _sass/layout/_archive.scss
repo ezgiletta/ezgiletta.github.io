@@ -4,9 +4,53 @@
 
 .archive {
   margin-bottom: 2em;
+  max-width: 75ch;
 
   @include breakpoint($medium) {
     @include span(12 of 12);
+  }
+
+  .cv-timeline {
+    margin: 0 0 2em;
+    padding: 0 0 0 1.5em;
+    list-style: none;
+    border-left: 1px solid var(--global-border-color);
+
+    li {
+      position: relative;
+      margin-bottom: 1.5em;
+    }
+
+    li::before {
+      position: absolute;
+      top: 0.4em;
+      left: -1.8em;
+      width: 0.6em;
+      height: 0.6em;
+      content: "";
+      border: 2px solid var(--global-bg-color);
+      border-radius: 50%;
+      background: var(--global-link-color);
+      box-shadow: 0 0 0 1px var(--global-link-color);
+    }
+
+    h3 {
+      margin: 0.2em 0;
+    }
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .cv-timeline__date {
+    color: var(--global-link-color);
+    font-size: 0.85em;
+    font-weight: bold;
+  }
+
+  .publication-links a + a {
+    margin-left: 1em;
   }
 
   @include breakpoint($large) {

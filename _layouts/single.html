@@ -36,6 +36,9 @@ layout: default
         
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
+        {% elsif page.collection == 'publications' and page.venue and page.date %}
+          {% assign publication_year = page.date | date: "%Y" %}
+          <p>{{ page.publication_status | default: "Published in" }} <i>{{ page.venue }}</i>{% unless page.venue contains publication_year %}, {{ publication_year }}{% endunless %}</p>
         {% elsif page.venue and page.date %}
           <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}
@@ -47,12 +50,16 @@ layout: default
       <section class="page__content" itemprop="text">
         {{ content }}
 
-        {% include /components/citations.html
-            citation=page.citation
-            paperurl=page.paperurl
-            slidesurl=page.slidesurl
-            bibtexurl=page.bibtexurl
-        %}         
+        {% if page.collection == 'publications' %}
+          {% include /components/publication-links.html publication=page %}
+        {% else %}
+          {% include /components/citations.html
+              citation=page.citation
+              paperurl=page.paperurl
+              slidesurl=page.slidesurl
+              bibtexurl=page.bibtexurl
+          %}
+        {% endif %}
 
         {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
       </section>

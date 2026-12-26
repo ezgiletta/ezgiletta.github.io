@@ -12,7 +12,7 @@ site_theme: "default" # The available themes options are "default", "air", "sunr
 title: "Ezgi Sarıkayak"
 title_separator: "-"
 name: &name "Ezgi Sarıkayak"
-description: &description "Doctoral researcher in AI for software engineering"
+description: &description "Doctoral researcher in AI & Software"
 url: https://ezgiletta.github.io
   # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
   # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
@@ -27,9 +27,10 @@ author:
   avatar: "ezgi-photo.jpg"
   name: "Ezgi Sarıkayak"
   pronouns: # example: "she/her"  
-  bio: "Doctoral researcher in AI for software engineering"
+  bio: "Doctoral researcher in AI & Software"
   location: "Munich, Germany"
   university: "TUM"
+  university_url: "https://www.cs.cit.tum.de/en/seai/team/ezgi-sarikayak/"
   employer: "Siemens AG"
   uri: # URL
   email: "ezgi.sarikayak@tum.de"
@@ -91,7 +92,7 @@ publication_category:
   manuscripts:
     title: 'Journal Articles'
   conferences:
-    title: 'Conference Papers'
+    title: 'Publications'
   preprints:
     title: 'Preprints'
 

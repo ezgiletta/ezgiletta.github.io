@@ -1,0 +1,13 @@
+# Add news entries using ISO dates:
+# - date: "2026-12-01"
+#   text: "Your announcement"
+- date: "2026-12-01"
+  precision: month
+  title: "Re-Reading Is Not Free: Token Traces and Cache-Aware Energy Estimation for LLM Agents in Software Engineering"
+  venue: "GREENS 2027, co-located with ICSE 2027"
+  url: "/publication/re-reading-is-not-free/"
+- date: "2026-09-01"
+  precision: month
+  title: "SWE-Opt: A Benchmark for Evaluating LLMs on Performance-Oriented Repository-Level Optimization"
+  venue: "NeurIPS 2026, Evaluations & Datasets Track"
+  url: "/publication/swe-opt/"

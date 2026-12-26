@@ -41,7 +41,9 @@
         {% if post.collection == 'teaching' %}
           <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif post.collection == 'publications' %}
-          <p>{{ post.publication_status | default: "Published in" }} <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
+          {% if post.authors %}<p>{{ post.authors | escape | replace: "Ezgi Sarıkayak", "<strong>Ezgi Sarıkayak</strong>" }}</p>{% endif %}
+          {% assign publication_year = post.date | date: "%Y" %}
+          <p>{{ post.publication_status | default: "Published in" }} <i>{{ post.venue }}</i>{% unless post.venue contains publication_year %}, {{ publication_year }}{% endunless %}</p>
         {% elsif post.date %}
          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
@@ -52,12 +54,16 @@
     <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}<p><strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p></div>
     {% endif %}
     
-    {% include /components/citations.html
-        citation=post.citation
-        paperurl=post.paperurl
-        slidesurl=post.slidesurl
-        bibtexurl=post.bibtexurl
-    %}    
+    {% if post.collection == 'publications' %}
+      {% include /components/publication-links.html publication=post %}
+    {% else %}
+      {% include /components/citations.html
+          citation=post.citation
+          paperurl=post.paperurl
+          slidesurl=post.slidesurl
+          bibtexurl=post.bibtexurl
+      %}
+    {% endif %}
 
   </article>
 </div>

@@ -4,6 +4,38 @@
   {% assign author = site.data.authors[page.author] %}{% else %}{% assign author = site.author %}
 {% endif %}
 
+{% if author == site.author %}
+<div class="profile-card" itemscope itemtype="http://schema.org/Person">
+  <div class="profile-card__identity">
+    {% if author.avatar %}
+    <div class="author__avatar">
+      {% if author.avatar contains "://" %}
+      <img src="{{ author.avatar }}" alt="{{ author.name }}" fetchpriority="high" />
+      {% else %}
+      <img src="{{ author.avatar | prepend: '/images/' | prepend: base_path }}" alt="{{ author.name }}" fetchpriority="high" />
+      {% endif %}
+    </div>
+    {% endif %}
+    <div class="author__content">
+      <h3 class="author__name">{{ author.name }}</h3>
+      {% if author.bio %}<p class="author__bio">{{ author.bio }}</p>{% endif %}
+      {% if author.employer or author.university %}
+      <p class="profile-card__affiliation">{{ author.employer }}{% if author.employer and author.university %} &middot; {% endif %}{% if author.university_url %}<a href="{{ author.university_url }}">{{ author.university }}</a>{% else %}{{ author.university }}{% endif %}</p>
+      {% endif %}
+      {% if author.location %}<p class="profile-card__location">{{ author.location }}</p>{% endif %}
+    </div>
+  </div>
+  <nav aria-label="Contact and profiles">
+    <ul class="profile-card__links">
+      {% if author.email %}<li><a href="mailto:{{ author.email }}" aria-label="Email" title="Email"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i></a></li>{% endif %}
+      {% if author.googlescholar %}<li><a href="{{ author.googlescholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar ai-fw" aria-hidden="true"></i></a></li>{% endif %}
+      {% if author.github %}<li><a href="https://github.com/{{ author.github }}" aria-label="GitHub" title="GitHub"><i class="fab fa-fw fa-github" aria-hidden="true"></i></a></li>{% endif %}
+      {% if author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ author.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i></a></li>{% endif %}
+      {% if author.orcid %}<li><a href="{{ author.orcid }}" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid ai-fw" aria-hidden="true"></i></a></li>{% endif %}
+    </ul>
+  </nav>
+</div>
+{% else %}
 <div itemscope itemtype="http://schema.org/Person">
 
   {% if author.avatar %}
@@ -30,7 +62,7 @@
         <li class="author__desktop"><i class="fas fa-fw fa-location-dot icon-pad-right" aria-hidden="true"></i>{{ author.location }}</li>
       {% endif %}
       {% if author.university %}
-        <li class="author__desktop author__affiliation"><i class="fas fa-fw fa-building-columns icon-pad-right" aria-hidden="true"></i><span>{{ author.university }}</span></li>
+        <li class="author__affiliation"><i class="fas fa-fw fa-building-columns icon-pad-right" aria-hidden="true"></i><span>{% if author.university_url %}<a href="{{ author.university_url }}">{{ author.university }}</a>{% else %}{{ author.university }}{% endif %}</span></li>
       {% endif %}
       {% if author.employer %}
         <li class="author__desktop author__affiliation"><i class="fas fa-fw fa-building icon-pad-right" aria-hidden="true"></i><span>{{ author.employer }}</span></li>
@@ -179,3 +211,4 @@
     </ul>
   </div>
 </div>
+{% endif %}

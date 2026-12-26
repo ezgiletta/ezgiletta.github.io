@@ -15,6 +15,15 @@ var breaks = [];
 
 function updateNav() {
 
+  if (window.innerWidth < 768) {
+    $hlinks.children().insertBefore($vlinks_persist_tail);
+    breaks = [];
+    $btn.addClass('hidden').removeClass('close');
+    $hlinks.addClass('hidden');
+    updateMastheadHeight();
+    return;
+  }
+
   var availableSpace = $btn.hasClass('hidden') ? $nav.width() : $nav.width() - $btn.width() - 30;
 
   // The visible list is overflowing the nav
@@ -58,15 +67,13 @@ function updateNav() {
   // Keep counter updated
   $btn.attr("count", breaks.length);
 
-  // update masthead height and the body/sidebar top padding
+  updateMastheadHeight();
+}
+
+function updateMastheadHeight() {
   var mastheadHeight = $('.masthead').height();
   $('body').css('padding-top', mastheadHeight + 'px');
-  if ($(".author__urls-wrapper button").is(":visible")) {
-    $(".sidebar").css("padding-top", "");
-  } else {
-    $(".sidebar").css("padding-top", mastheadHeight + "px");
-  }
-
+  document.documentElement.style.setProperty('--masthead-height', mastheadHeight + 'px');
 }
 
 // Window listeners
